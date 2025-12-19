@@ -1,0 +1,28 @@
+<h2>Your Orders</h2>
+<table border="1">
+    <tr>
+        <th>Order ID</th>
+        <th>Products</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    {% for order in orders %}
+        <tr>
+            <td>{{ order.id }}</td>
+            <td>
+                {% for item in order.items.all %}
+                    {{ item.product.name }} x {{ item.quantity }} <br>
+                {% endfor %}
+            </td>
+            <td>{{ order.status }}</td>
+            <td>
+                {% if order.status != "Delivered" %}
+                    <a href="{% url 'update_order_status' order.id 'Shipped' %}">Mark Shipped</a> |
+                    <a href="{% url 'update_order_status' order.id 'Delivered' %}">Mark Delivered</a>
+                {% else %}
+                    Delivered
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+</table>

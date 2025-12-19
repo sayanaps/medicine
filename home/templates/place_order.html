@@ -1,0 +1,16 @@
+<h2>Place Order</h2>
+<form method="POST">
+    {% csrf_token %}
+    <h3>Select Address:</h3>
+    {% for address in addresses %}
+        <input type="radio" name="address" value="{{ address.id }}" required> {{ address }} <br>
+    {% endfor %}
+    <button type="submit">Place Order</button>
+</form>
+
+<h3>Products:</h3>
+<ul>
+    {% for product in products %}
+        <li>{{ product.name }} - ₹{{ product.price }}</li>
+    {% endfor %}
+</ul>

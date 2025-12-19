@@ -1,0 +1,126 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>QUICK MED</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      body {
+        background-image: url("{% static 'images/med4.jpg' %}");
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Poppins', sans-serif;
+        position: relative;
+      }
+
+      /* Soft Blue Overlay */
+      body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(10, 70, 160, 0.35);
+        z-index: 0;
+      }
+
+      /* Title */
+      h1 {
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 3.2rem;
+        text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+        z-index: 2;
+        animation: fadeIn 1.3s ease-in-out;
+      }
+
+      /* Navigation Menu */
+      .nav {
+        z-index: 2;
+        background: rgba(255, 255, 255, 0.3);
+        backdrop-filter: blur(12px);
+        border-radius: 40px;
+        padding: 12px 30px;
+      }
+
+      .nav-link {
+        color: #ffffff !important;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        padding: 10px 18px;
+        border-radius: 16px;
+        transition: 0.3s;
+      }
+
+      .nav-link:hover {
+        background-color: #ffffff;
+        color: #0d6efd !important;
+        transform: scale(1.15);
+      }
+
+      /* Blue animation icon */
+      .bi-capsule {
+        color: #ffffff;
+        animation: pulse 1.8s infinite;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- White & Blue Styled Menu -->
+    <ul class="nav nav-pills mb-4 justify-content-center">
+      <li class="nav-item">
+         <li class="nav-item">
+        <a href="{% url 'reg_view' %}" class="nav-link">Registration</a>
+      </li>
+        <a href="{% url 'login_view' %}" class="nav-link">MedAdmin</a>
+      </li>
+      <li class="nav-item">
+        <a href="{% url 'login_view' %}" class="nav-link">LifeCareUser</a>
+      </li>
+    </ul>
+
+    <!-- Blue Themed Header -->
+    <h1>
+      WELCOME TO QUICK MED
+      <i class="bi bi-capsule"></i>
+    </h1>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  </body>
+</html>

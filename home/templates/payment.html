@@ -1,0 +1,12 @@
+<h2>Payment for Order #{{ order.id }}</h2>
+<p>Total Amount: ₹{{ order.items.all|sum:"product.price" }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+    <label>Select Payment Method:</label><br>
+    <input type="radio" name="method" value="Card" required> Card <br>
+    <input type="radio" name="method" value="UPI"> UPI <br>
+    <input type="radio" name="method" value="NetBanking"> Net Banking <br>
+    <input type="radio" name="method" value="COD"> Cash on Delivery <br><br>
+    <button type="submit">Pay Now</button>
+</form>
